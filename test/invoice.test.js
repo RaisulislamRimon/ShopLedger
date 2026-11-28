@@ -61,7 +61,6 @@ test('CURRENT BEHAVIOUR: #1001 invoice uses supplied 5% and 12% rates without a 
     total: 1097.6
   });
 });
-
 test('CURRENT BEHAVIOUR: #1002 SAVE10 invoice matches checkout discount and GST', function () {
   const currentOrder = order(1002, [
     item('Rice', '1006', 500, 5),
@@ -143,12 +142,12 @@ test('CURRENT BEHAVIOUR: #1008 all-18% invoice without a coupon', function () {
   });
 });
 
-test('CORRECT BEHAVIOUR: #1004 invoice figures and per-line GST match checkout', function () {
+test('REGRESSION: #1004 invoice matches checkout HSN GST and capped discount', function () {
   const items = [
     item('Rice', '1006', 1000, 5),
     item('Ghee', '0405', 1240, 12)
   ];
-  // Placed orders store HSN, not gstRate; resolve the slab from the HSN.
+  // Placed orders store HSN, not gstRate.
   items.forEach(function (line) { delete line.gstRate; });
   const currentOrder = order(1004, items, 'SAVE10');
   const invoiceFigures = invoice.computeInvoiceFigures(currentOrder);

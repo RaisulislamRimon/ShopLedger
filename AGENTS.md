@@ -23,7 +23,7 @@
 
 ## Commands
 - Start the app: `node server.js` (or `npm start`).
-- Run tests: `node --test`. No test files are present in the current repository tree.
+- Run tests: `node --test` (the `npm test` script is a placeholder that exits with an error).
 
 ## Rules
 1. Write characterization tests before changing behaviour.
