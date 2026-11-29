@@ -1,4 +1,6 @@
 node_modules/
+.repopilot-auth/
+repopilot/chatgpt-auth.json
 .DS_Store
 *.bak
 data/*.tmp.json
